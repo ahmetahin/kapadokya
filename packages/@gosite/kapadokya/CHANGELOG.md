@@ -1,5 +1,21 @@
 # @gosite/kapadokya
 
+## 0.13.0
+
+### Minor Changes
+
+- Spacing, rounding, typography, and surface colors now read from `@gosite/design-tokens`. Breaking: the `--sp-*`, `--rounding-*`, and `--bg-*`/`--fg-*`/`--bd-*`/`--sh-*` custom properties on `Box` are now private; set `size-space-*`, `size-radius-*`, and `color-surface-*` instead. ([1aef56d](https://github.com/ahmetahin/kapadokya/commit/1aef56d7306ada4f740b3ade73d2bc761567f747))
+- Rebuild `Drawer` on React Aria's `Sheet`, adding swipe-to-close and nested drawers. Breaking: `isDismissable`, `isKeyboardDismissDisabled`, and `animate` are replaced by `preventDismissal` (dismissal is on by default), `overlayProps` now targets the backdrop, and the panel's `data-placement` is now `data-position`. ([1aef56d](https://github.com/ahmetahin/kapadokya/commit/1aef56d7306ada4f740b3ade73d2bc761567f747))
+- Rebuild `Alert` on composition: the icon, title, body, actions, and close control are now children instead of props. Breaking: `title`, `actions`, `onClose`, and `ariaLabels.close` are replaced by `Heading slot="title"`, `ButtonGroup`, and `CloseButton`, and the icon is set with `Icon slot="indicator"`. Layout, typography, and spacing are refined. ([1aef56d](https://github.com/ahmetahin/kapadokya/commit/1aef56d7306ada4f740b3ade73d2bc761567f747))
+- Redesign Menu with a composable API.
+  
+  Breaking changes: removed `size`, `icon`, `isIndeterminate`, `MenuGroup.label`, and the implicit `Popover` and `popoverProps` from menu triggers; renamed `MenuSeparator` to `Separator`. Use `Header` with `Heading` for group labels and wrap each menu in `Popover`, moving `popoverProps` there. ([1aef56d](https://github.com/ahmetahin/kapadokya/commit/1aef56d7306ada4f740b3ade73d2bc761567f747))
+- Add an opt-in React Aria-backed Virtualizer with layout exports, large-collection examples, and documentation for ListBox, CardGroup, and composed Select usage. ([1aef56d](https://github.com/ahmetahin/kapadokya/commit/1aef56d7306ada4f740b3ade73d2bc761567f747))
+
+### Patch Changes
+
+- Fix the Switch thumb sitting too close to the track edge by insetting it a full grid unit, so the `md` track is 52×28px and the `sm` track 40×24px. ([1aef56d](https://github.com/ahmetahin/kapadokya/commit/1aef56d7306ada4f740b3ade73d2bc761567f747))
+
 ## 0.12.2
 
 ### Patch Changes

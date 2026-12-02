@@ -1,6 +1,6 @@
 {
   "name": "@gosite/kapadokya",
-  "version": "0.12.2",
+  "version": "0.13.0",
   "description": "The GoSite Kapadokya design component library",
   "type": "module",
   "scripts": {
