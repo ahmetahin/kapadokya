@@ -1,0 +1,13 @@
+---
+title: Widget
+description: Already imports the doc blocks.
+---
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import { Meta, Source, Story } from '@storybook/addon-docs/blocks';
+import * as Stories from './widget.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Examples
+
+<Examples of={Stories.examples} />

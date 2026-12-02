@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import { renderToString } from 'react-dom/server';
+import { DefaultExample } from '../examples/default.tsx';
+import { PlaygroundExample } from '../examples/alert-playground.tsx';
+import { EmphasesExample } from '../examples/emphases.tsx';
+import { DismissibleExample } from '../examples/dismissible.tsx';
+import { WithActionExample } from '../examples/with-action.tsx';
+import { CompositionExample } from '../examples/composition.tsx';
+import { InteriorExample } from '../examples/interior.tsx';
+describe('@gosite/kapadokya', function kapadokya() {
+  describe('#Alert', function alertTests() {
+    it('renders the default example', function defaultExample() {
+      expect(renderToString(<DefaultExample />)).toMatchSnapshot();
+    });
+
+    it('renders the playground example', function playgroundExample() {
+      expect(renderToString(<PlaygroundExample showAction dismissible />)).toMatchSnapshot();
+    });
+
+    it('renders the emphases example', function emphasesExample() {
+      expect(renderToString(<EmphasesExample />)).toMatchSnapshot();
+    });
+
+    it('renders the dismissible example', function dismissibleExample() {
+      expect(renderToString(<DismissibleExample />)).toMatchSnapshot();
+    });
+
+    it('renders the with-action example', function actionExample() {
+      expect(renderToString(<WithActionExample />)).toMatchSnapshot();
+    });
+
+    it('renders the composition example', function compositionExample() {
+      expect(renderToString(<CompositionExample />)).toMatchSnapshot();
+    });
+
+    it('renders the interior example', function interiorExample() {
+      expect(renderToString(<InteriorExample />)).toMatchSnapshot();
+    });
+  });
+});

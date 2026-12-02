@@ -1,0 +1,78 @@
+{
+  "name": "@bento/pressable",
+  "version": "0.1.5",
+  "description": "Pressable primitive provides consistent press interactions and accessibility features for building interactive components",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "scripts": {
+    "build": "tsdown",
+    "bundle-size:build": "node ../../../scripts/bundle-analysis.ts --package-from-cwd",
+    "bundle-size:check": "node ../../../scripts/bundle-analysis.ts --package-from-cwd --check",
+    "lint": "biome lint",
+    "prepublishOnly": "node ../../../scripts/compile-readme.ts",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmetahin/kapadokya.git"
+  },
+  "keywords": [
+    "accessibility",
+    "aria",
+    "bento",
+    "component",
+    "interactive",
+    "library",
+    "pressable",
+    "react"
+  ],
+  "author": "GoSite Kapadokya",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ahmetahin/kapadokya/issues"
+  },
+  "homepage": "https://github.com/ahmetahin/kapadokya#readme",
+  "files": [
+    "dist",
+    "src",
+    "package.json"
+  ],
+  "dependencies": {
+    "@bento/slots": "workspace:^",
+    "@bento/use-data-attributes": "workspace:^",
+    "@bento/use-props": "workspace:^",
+    "@react-aria/utils": "catalog:",
+    "react-aria": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react-dom": "catalog:",
+    "tsdown": "catalog:",
+    "vitest-browser-react": "catalog:",
+    "@types/react": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "18.x || 19.x",
+    "react-dom": "18.x || 19.x"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

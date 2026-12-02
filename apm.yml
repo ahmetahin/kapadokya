@@ -1,0 +1,14 @@
+name: kapadokya-skills
+version: "0.1.0"
+description: Skills for building React interfaces with the public Kapadokya API.
+author: GoSite Kapadokya LLC
+license: MIT
+repository: https://github.com/ahmetahin/kapadokya
+keywords:
+  - gosite
+  - kapadokya
+  - react
+  - design-system
+  - skills
+type: skill
+includes: auto

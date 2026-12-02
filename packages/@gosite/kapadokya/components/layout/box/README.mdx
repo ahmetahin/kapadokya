@@ -1,0 +1,73 @@
+---
+title: Box
+description: Polymorphic layout component providing consistent spacing, elevation, rounding, and self-alignment
+---
+import { Meta, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './box.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+`Box` is a polymorphic layout component that renders as any HTML element or custom component via the `as` prop. It provides consistent spacing, elevation, rounding, and self-alignment within flex or grid containers.
+
+**Important**: Since `Flex` and `Grid` extend `Box`, prefer them for layouts. Use `Box` only when you need a non-flex, non-grid container.
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Scale Sizes
+
+The spacing props use semantic t-shirt sizes for padding, gap, and other spacing properties:
+
+- `xs` - Extra small spacing
+- `sm` - Small spacing
+- `md` - Medium spacing
+- `lg` - Large spacing
+- `xl` - Extra large spacing
+- `2xl` - 2x extra large spacing
+
+Custom CSS values are also supported for edge cases.
+
+## Polymorphic `as` details
+
+**HTML Elements:** When using `as="button"`, TypeScript enforces button-specific props like `type`, `disabled`, and `onClick`.
+
+**Custom Components:** When using `as={MyComponent}`, Box accepts that component's props. If there's a prop name conflict, Box's props take priority.
+
+**Typed Refs:** Refs are correctly typed based on the `as` value - `useRef<HTMLButtonElement>` works with `as="button"`.
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## RTL Support
+
+Box uses CSS logical properties (`padding-inline-start`, `padding-block-end`, etc.) which automatically adapt to RTL layouts. No additional configuration is needed.
+
+## Design Tokens
+
+All spacing, elevation, and rounding values are derived from the theme. If no theme is provided, default values are used. This ensures consistency across the design system.
+
+## Context and slots
+
+`BoxContext` supplies default props to Boxes in its subtree. A `slots` map supplies defaults to
+named parts; each Box selects one with `slot`. Explicit consumer props override defaults, while
+classes, styles, and refs are merged. Pass `slot={null}` to opt out of the context.
+
+```tsx
+<BoxContext.Provider value={{ slots: { content: { padding: 'md', className: 'content' } } }}>
+  <Box slot="content">Content</Box>
+</BoxContext.Provider>
+```
+
+Flex and Grid render through Box and also consume BoxContext. Named slot maps require a matching
+slot unless the provider includes an unslotted default. Nested providers replace the outer context.
+
+## Props
+
+### Box
+
+<ArgTypes of={Stories.Props} />

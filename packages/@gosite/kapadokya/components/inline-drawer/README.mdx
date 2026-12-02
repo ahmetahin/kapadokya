@@ -1,0 +1,71 @@
+---
+title: InlineDrawer
+description: An in-flow collapsible built on RAC Disclosure. Compose a trigger and content to make an accordion or a sidebar rail.
+---
+
+import { Meta, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './inline-drawer.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+`InlineDrawerPanel` is the collapsible content for the accordion pattern — a thin wrapper over RAC `DisclosurePanel` that hides when collapsed. The trigger is any component you slot in with `slot="trigger"` — there's no dedicated trigger component.
+
+## Features
+
+- In-flow collapsible built on RAC Disclosure — bring your own trigger via `slot="trigger"`
+- Animated by default; `animate={false}` disables the transition
+- `placement` selects the collapse axis (`left`/`right` → width, `top`/`bottom` → height)
+- Controlled and uncontrolled modes (`isExpanded` / `defaultExpanded` / `onExpandedChange`)
+- Accordion collapse uses the browser's `hidden="until-found"` for find-in-page
+- `prefers-reduced-motion` support
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Accessibility
+
+### Keyboard
+
+| Key               | Action                         |
+| ----------------- | ------------------------------ |
+| `Enter` / `Space` | Toggle via the slotted trigger |
+| `Tab`             | Move focus through the content |
+
+### ARIA
+
+- A `<Button slot="trigger">` gets `aria-expanded` + `aria-controls` wired to the `InlineDrawerPanel` automatically (via RAC Disclosure).
+- For the sidebar rail, the toggle is your own control (e.g. a `ToggleButton`) — give icon-only buttons an `aria-label`, and the content stays in the DOM and accessible since nothing is hidden.
+
+## Best Practices
+
+- Accordion → `Button slot="trigger"` + `InlineDrawerPanel`. Sidebar rail → controlled state + always-visible children.
+- For the rail, use numeric (px) `minSize`/`maxSize` so the width animates; `min-content`/`max-content` fit the content exactly but won't animate.
+- `placement` does not flip in RTL; the side is decided by document/flex order.
+- Don't nest InlineDrawers.
+
+## Props
+
+```tsx
+<InlineDrawer>
+  <Button slot="trigger" />
+  <InlineDrawerPanel>
+    {/* ... */}
+  </InlineDrawerPanel>
+</InlineDrawer>
+```
+
+### InlineDrawer
+
+<ArgTypes of={Stories.Props} />
+
+### InlineDrawerPanel
+
+<ArgTypes of={Stories.InlineDrawerPanelProps} />

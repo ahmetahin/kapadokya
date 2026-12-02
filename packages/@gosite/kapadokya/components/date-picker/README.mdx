@@ -1,0 +1,113 @@
+---
+title: DatePicker
+description: Date fields that display the selected value as a label and open a responsive calendar to pick a single date (DatePicker) or a range (DateRangePicker).
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './date-picker.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Features
+
+- Single-date and range selection, with a formatted trigger and responsive calendar
+- Compose `Label`, `Button slot="trigger"`, a calendar, and optional description or error text
+- `size` (`sm`, `md`, `lg`) applies to the field and calendar; omitted sizes follow the surrounding scope
+- Customize the trigger with `formatOptions`, `placeholder`, or `DatePickerValue` / `DateRangePickerValue`
+- Date bounds, unavailable dates, form validation, and keyboard navigation through React Aria
+
+## Installation
+
+```bash
+npm install @gosite/kapadokya
+```
+
+## Working with dates
+
+Values are `CalendarDate` objects. Import helpers from `@gosite/kapadokya/date`, which re-exports
+[`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/):
+
+```tsx
+import { parseDate } from '@gosite/kapadokya/date';
+
+const date = parseDate('2024-03-15');
+```
+
+Use `<I18nProvider>` to set the locale for formatting and calendar navigation.
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Mobile
+
+Below `40rem`, calendars open in a bottom drawer with continuous month scrolling. Use the month/year
+controls to jump directly. Resizing changes the presentation on the next opening.
+
+- `overlay="popover"` always uses the desktop presentation.
+- `drawerProps` customizes the drawer, which defaults to `85dvh`; `popoverProps` customizes the popover.
+- `pageCount` sets months per popover page: one for single dates and two for ranges by default.
+- `commitBehavior` on `DateRangePickerCalendar` applies to both presentations.
+- `shouldCloseOnSelect={false}` on the picker keeps the calendar open after selection.
+
+```tsx
+<DatePicker>
+  <Label>Event date</Label>
+  <Button slot="trigger" />
+  <DatePickerCalendar drawerProps={{ maxSize: '90dvh' }} />
+</DatePicker>
+```
+
+## Accessibility
+
+- Label the picker; its calendar uses the same accessible name.
+- Arrow keys move between dates; Page Up/Down moves between months. Scrolling preserves focus and selection.
+- Escape or dismissal returns focus to the trigger. Escape cancels an unfinished range.
+- Enlarged text remains readable, with horizontal scrolling inside the drawer when needed.
+
+## Props
+
+```tsx
+<DatePicker>
+  <Label />
+  <Button slot="trigger" />
+  <DatePickerCalendar />
+  <Text slot="description" />
+  <FieldError />
+</DatePicker>
+```
+
+```tsx
+<DateRangePicker>
+  <Label />
+  <Button slot="trigger" />
+  <DateRangePickerCalendar />
+  <Text slot="description" />
+  <FieldError />
+</DateRangePicker>
+```
+
+### DatePicker
+
+<ArgTypes of={Stories.Props} />
+
+### DateRangePicker
+
+<ArgTypes of={Stories.DateRangePickerProps} />
+
+### DatePickerCalendar
+
+<ArgTypes of={Stories.DatePickerCalendarProps} />
+
+### DateRangePickerCalendar
+
+<ArgTypes of={Stories.DateRangePickerCalendarProps} />
+
+### DatePickerValue
+
+<ArgTypes of={Stories.DatePickerValueProps} />
+
+### DateRangePickerValue
+
+<ArgTypes of={Stories.DateRangePickerValueProps} />

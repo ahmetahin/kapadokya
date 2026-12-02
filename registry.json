@@ -1,0 +1,6 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "gosite-kapadokya",
+  "homepage": "https://github.com/ahmetahin/kapadokya",
+  "include": ["packages/@gosite/kapadokya/blocks/registry.json"]
+}

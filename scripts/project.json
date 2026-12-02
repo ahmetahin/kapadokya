@@ -1,0 +1,24 @@
+{
+  "name": "scripts",
+  "implicitDependencies": [
+    "@bento/block-explorer",
+    "@bento/storybook-addon-helpers",
+    "@gosite/kapadokya"
+  ],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": [
+        {
+          "projects": ["@gosite/kapadokya"],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "cwd": ".",
+        "command": "vitest run --config scripts/test/vitest.config.mts"
+      }
+    }
+  }
+}

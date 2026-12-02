@@ -1,0 +1,68 @@
+---
+title: Drawer
+description: An overlay panel that slides in from a screen edge, supporting sidebar navigation and bottom sheets.
+---
+
+import { Meta, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './drawer.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+An overlay panel that slides in from a screen edge, for sidebar navigation and bottom sheets. It can
+be swiped closed, and drawers can be nested.
+
+`DrawerTrigger` wraps a trigger button and a `<Drawer>`, handling open
+state automatically.
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Accessibility
+
+### Keyboard
+
+| Key      | Action                                           |
+| -------- | ------------------------------------------------ |
+| `Escape` | Close the top drawer (unless `preventDismissal`) |
+| `Tab`    | Move focus within the drawer (focus is trapped)  |
+
+### ARIA
+
+- `role="dialog"` with `aria-modal="true"` on the drawer panel (via RAC Sheet)
+- A `Heading slot="title"` labels the dialog via `aria-labelledby`; otherwise pass `aria-label`
+
+## Best Practices
+
+- Provide a `Heading slot="title"` or an `aria-label` so the dialog has an accessible name.
+- A drawer closes by swipe, Escape, or backdrop press. Use `preventDismissal` only when closing
+  needs an explicit action, and compose a `CloseButton` so there is one.
+- Nest drawers to go deeper into a flow, not to show unrelated content side by side.
+
+## Props
+
+```tsx
+<Drawer placement="right">
+  <Header>
+    <Heading slot="title" />
+    <CloseButton />
+  </Header>
+  <Content />
+  {/* ... */}
+</Drawer>
+```
+
+### Drawer
+
+<ArgTypes of={Stories.Props} />
+
+### DrawerTrigger
+
+<ArgTypes of={Stories.DrawerTriggerProps} />

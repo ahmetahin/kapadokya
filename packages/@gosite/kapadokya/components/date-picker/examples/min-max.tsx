@@ -1,0 +1,17 @@
+import { Button, DatePicker, DatePickerCalendar, Label } from '@gosite/kapadokya';
+import { parseDate } from '@gosite/kapadokya/date';
+
+/**
+ * Bounding selectable dates with `minValue` / `maxValue`.
+ * @title Min / Max
+ * @order 5
+ */
+export function MinMaxExample() {
+  return (
+    <DatePicker minValue={parseDate('2024-03-05')} maxValue={parseDate('2024-03-25')}>
+      <Label>Booking date</Label>
+      <Button slot="trigger" />
+      <DatePickerCalendar />
+    </DatePicker>
+  );
+}

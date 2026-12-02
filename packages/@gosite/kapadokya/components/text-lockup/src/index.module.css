@@ -1,0 +1,67 @@
+.lockup {
+  inline-size: 100%;
+  align-items: flex-start;
+  /* Explicit, since `text-align` would otherwise inherit from a centered ancestor. */
+  text-align: start;
+
+  --_text-lockup-measure: none;
+  --_text-lockup-actions-gap: var(--size-space-040, calc(var(--ux-1sbfig8, 0.5rem) * 2));
+}
+
+.lockup:where([data-legible-lines]) {
+  --_text-lockup-measure: 60ch;
+}
+
+.lockup:where([data-align="center"]) {
+  align-items: center;
+  text-align: center;
+}
+
+.part {
+  max-width: var(--_text-lockup-measure);
+}
+
+.header:where(:has(> [data-corner-actions])) {
+  display: flow-root;
+}
+
+.header > :where([data-corner-actions]) {
+  float: inline-end;
+  margin-inline-start: var(--_text-lockup-actions-gap);
+}
+
+@container style(--kapadokya-size: xs) {
+  .followSize {
+    --_type-slot-size: var(--_type-xs);
+  }
+}
+
+@container style(--kapadokya-size: sm) {
+  .followSize {
+    --_type-slot-size: var(--_type-sm);
+  }
+}
+
+@container style(--kapadokya-size: md) {
+  .followSize {
+    --_type-slot-size: var(--_type-md);
+  }
+}
+
+@container style(--kapadokya-size: lg) {
+  .followSize {
+    --_type-slot-size: var(--_type-lg);
+  }
+}
+
+@container style(--kapadokya-size: xl) {
+  .followSize {
+    --_type-slot-size: var(--_type-xl);
+  }
+}
+
+@container style(--kapadokya-size: 2xl) {
+  .followSize {
+    --_type-slot-size: var(--_type-2xl);
+  }
+}

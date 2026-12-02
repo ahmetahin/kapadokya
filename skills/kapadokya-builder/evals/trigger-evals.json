@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Build an Kapadokya contact form with validation and retryable saving.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our app uses Kapadokya. What fits a compact Grid/List view switch?",
+    "should_trigger": true
+  },
+  {
+    "query": "can u fix our kapadokya filters? removing the last chip crashes",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix missing months in our Kapadokya revenue chart.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review our Kapadokya checkout dialog for focus and async confirmation bugs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Kapadokya app is missing styles on one route. Help diagnose the consumer setup.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a required Kapadokya date-range picker that keeps date-only values.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build an accessible Kapadokya dashboard with regions, traffic share and health.",
+    "should_trigger": true
+  },
+  {
+    "query": "Kapadokya Select or ListBox for a visible multi-select region picker?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a responsive Kapadokya product grid with named icon-only actions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Change the Kapadokya library Button source and its tests.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a public Combobox to the Kapadokya library with exports and stories.",
+    "should_trigger": false
+  },
+  {
+    "query": "Refactor focus management inside the Kapadokya Modal source.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix a chart normalization hook in Kapadokya library internals.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write release notes and publishing config for Kapadokya.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a React settings form with the app's existing controls; do not use Kapadokya.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a country picker using the app's existing UI; do not use Kapadokya.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a plain HTML/CSS landing page without React or a component library.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix Nx build caching in the Kapadokya repo; no UI changes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the backend endpoint for Kapadokya revenue data; do not change the Kapadokya UI.",
+    "should_trigger": false
+  }
+]

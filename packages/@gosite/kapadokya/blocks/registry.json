@@ -1,0 +1,273 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kapadokya-blocks",
+  "items": [
+    {
+      "name": "blocks/gallery",
+      "type": "registry:block",
+      "title": "Gallery",
+      "dependencies": ["@gosite/kapadokya"],
+      "files": [
+        {
+          "path": "gallery/components/file-items/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/gallery/components/file-items/index.module.css"
+        },
+        {
+          "path": "gallery/components/file-items/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/components/file-items/index.tsx"
+        },
+        {
+          "path": "gallery/components/gallery/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/gallery/components/gallery/index.module.css"
+        },
+        {
+          "path": "gallery/components/gallery/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/components/gallery/index.tsx"
+        },
+        {
+          "path": "gallery/components/image/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/gallery/components/image/index.module.css"
+        },
+        {
+          "path": "gallery/components/image/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/components/image/index.tsx"
+        },
+        {
+          "path": "gallery/components/viewer/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/gallery/components/viewer/index.module.css"
+        },
+        {
+          "path": "gallery/components/viewer/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/components/viewer/index.tsx"
+        },
+        {
+          "path": "gallery/data/sample-images.ts",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/data/sample-images.ts"
+        },
+        {
+          "path": "gallery/data/types.ts",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/data/types.ts"
+        },
+        {
+          "path": "gallery/hooks/use-gallery-images.ts",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/hooks/use-gallery-images.ts"
+        },
+        {
+          "path": "gallery/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/gallery/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blocks/overview-dashboard",
+      "type": "registry:block",
+      "title": "Overview dashboard",
+      "dependencies": ["@gosite/kapadokya"],
+      "files": [
+        {
+          "path": "overview-dashboard/components/appointments-promotion-card/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/appointments-promotion-card/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/appointments-promotion-card/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/appointments-promotion-card/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/conversations-card/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/conversations-card/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/conversations-card/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/conversations-card/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/dashboard-header/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/dashboard-header/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/dashboard-header/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/dashboard-header/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/dashboard-sidebar-content/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/dashboard-sidebar-content/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/dashboard-sidebar-content/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/dashboard-sidebar-content/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/dashboard-sidebar/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/dashboard-sidebar/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/dashboard-sidebar/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/dashboard-sidebar/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/overview-dashboard/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/overview-dashboard/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/overview-dashboard/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/overview-dashboard/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/sales-channels-card/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/sales-channels-card/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/sales-channels-card/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/sales-channels-card/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/components/users-card/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/overview-dashboard/components/users-card/index.module.css"
+        },
+        {
+          "path": "overview-dashboard/components/users-card/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/components/users-card/index.tsx"
+        },
+        {
+          "path": "overview-dashboard/constants/config.ts",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/constants/config.ts"
+        },
+        {
+          "path": "overview-dashboard/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/overview-dashboard/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blocks/project-inquiry-form",
+      "type": "registry:block",
+      "title": "Project inquiry form",
+      "dependencies": ["@gosite/kapadokya"],
+      "files": [
+        {
+          "path": "project-inquiry-form/components/attached-files/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/project-inquiry-form/components/attached-files/index.module.css"
+        },
+        {
+          "path": "project-inquiry-form/components/attached-files/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/components/attached-files/index.tsx"
+        },
+        {
+          "path": "project-inquiry-form/components/benefits/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/project-inquiry-form/components/benefits/index.module.css"
+        },
+        {
+          "path": "project-inquiry-form/components/benefits/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/components/benefits/index.tsx"
+        },
+        {
+          "path": "project-inquiry-form/components/drop-overlay/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/project-inquiry-form/components/drop-overlay/index.module.css"
+        },
+        {
+          "path": "project-inquiry-form/components/drop-overlay/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/components/drop-overlay/index.tsx"
+        },
+        {
+          "path": "project-inquiry-form/components/fields/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/components/fields/index.tsx"
+        },
+        {
+          "path": "project-inquiry-form/components/file-preview/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/project-inquiry-form/components/file-preview/index.module.css"
+        },
+        {
+          "path": "project-inquiry-form/components/file-preview/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/components/file-preview/index.tsx"
+        },
+        {
+          "path": "project-inquiry-form/components/project-inquiry-form/index.module.css",
+          "type": "registry:style",
+          "target": "components/blocks/project-inquiry-form/components/project-inquiry-form/index.module.css"
+        },
+        {
+          "path": "project-inquiry-form/components/project-inquiry-form/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/components/project-inquiry-form/index.tsx"
+        },
+        {
+          "path": "project-inquiry-form/data/files.ts",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/data/files.ts"
+        },
+        {
+          "path": "project-inquiry-form/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-inquiry-form/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blocks/sign-in-form",
+      "type": "registry:block",
+      "title": "Sign-in form",
+      "dependencies": ["@gosite/kapadokya"],
+      "files": [
+        {
+          "path": "sign-in-form/components/sign-in-fields.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in-form/components/sign-in-fields.tsx"
+        },
+        {
+          "path": "sign-in-form/components/sign-in-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in-form/components/sign-in-form.tsx"
+        },
+        {
+          "path": "sign-in-form/data/copy.ts",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in-form/data/copy.ts"
+        },
+        {
+          "path": "sign-in-form/index.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in-form/index.tsx"
+        }
+      ]
+    }
+  ]
+}

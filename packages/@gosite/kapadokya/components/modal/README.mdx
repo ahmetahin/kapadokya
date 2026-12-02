@@ -1,0 +1,69 @@
+---
+title: Modal
+description: The Modal component presents a dialog window over the page that focuses the user's attention on a single task or piece of information.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './modal.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+`ModalTrigger` wraps a trigger button and a `<Modal>`, handling open state automatically. Based on RAC `DialogTrigger`.
+
+The modal is a `SizeProvider`. It opens at the size of the scope around its trigger, even though it renders in a portal, and `size` overrides that.
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Accessibility
+
+### Keyboard interaction
+
+| Key      | Action                                                     |
+| -------- | ---------------------------------------------------------- |
+| `Tab`    | Moves focus to the next focusable element inside the modal |
+| `Escape` | Closes the modal (unless `isKeyboardDismissDisabled`)      |
+
+### ARIA
+
+- `role="dialog"` is applied automatically by the underlying React Aria `Dialog`
+- Focus is trapped within the modal while open and returned to the trigger on close
+
+## Best Practices
+
+- Always include a `Heading slot="title"` so the dialog has an accessible name; otherwise pass `aria-label`/`aria-labelledby` on `<Modal>`
+- Pair every action button with `slot="close"` when it should dismiss the modal
+- Set `isDismissable={false}` to prevent outside-click dismissal for required confirmations; to also block `Escape`, pass `isKeyboardDismissDisabled`
+
+## Props
+
+```tsx
+<ModalTrigger>
+  <Button />
+  <Modal>
+    <Heading slot="title" />
+    <CloseButton />
+    <Header />
+    <Content />
+    <Footer />
+    <ButtonGroup />
+    {/* ... */}
+  </Modal>
+</ModalTrigger>
+```
+
+### Modal
+
+<ArgTypes of={Stories.Props} />
+
+### ModalTrigger
+
+<ArgTypes of={Stories.ModalTriggerProps} />

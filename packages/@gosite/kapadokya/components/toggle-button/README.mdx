@@ -1,0 +1,188 @@
+---
+title: ToggleButton
+description: Accessible toggle button component for grouped contextual actions with single or multiple selection, keyboard navigation, and RTL-aware layouts.
+---
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './toggle-button.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Customization
+
+### Data Attributes
+
+Components automatically add data attributes for styling different states:
+
+**ToggleButtonGroup Container:** `data-size`
+
+**ToggleButton Item:** `data-selected`, `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`
+
+```css
+.my-toggle-group [data-selected] {
+  background-color: #09757a;
+  color: #fff;
+}
+
+.my-toggle-group [data-focus-visible] {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.my-toggle-group [data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+```
+
+### Component Customization
+
+Individual components can be styled by passing `className` props:
+
+```jsx
+<ToggleButtonGroup aria-label="View" className="custom-toggle-group">
+  <ToggleButton id="list" className="custom-item">List</ToggleButton>
+  <ToggleButton id="grid" className="custom-item">Grid</ToggleButton>
+</ToggleButtonGroup>
+```
+
+## Accessibility
+
+### Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| **Tab** | Moves focus to/from the button group (single tab stop) |
+| **Arrow Left / Right** | Move focus between items (RAC automatically reverses in RTL) |
+| **Space / Enter** | Toggle the focused item |
+| **Home** | Move focus to the first item |
+| **End** | Move focus to the last item |
+
+### ARIA Support
+
+- `selectionMode="single"` → `role="radiogroup"` on container, `role="radio"` + `aria-checked` per item
+- `selectionMode="multiple"` → `role="toolbar"` on container, `role="button"` + `aria-pressed` per item
+- `aria-label` (or `aria-labelledby`) is required on the group container
+- Icon-only items require `aria-label` on each `ToggleButton`
+
+## Troubleshooting
+
+### Selection Not Updating
+
+```jsx
+// ❌ Wrong: Using both selectedKeys and defaultSelectedKeys
+<ToggleButtonGroup selectedKeys={keys} defaultSelectedKeys={['day']}>
+  <ToggleButton id="day">Day</ToggleButton>
+</ToggleButtonGroup>
+
+// ✅ Controlled mode
+<ToggleButtonGroup selectedKeys={keys} onSelectionChange={setKeys}>
+  <ToggleButton id="day">Day</ToggleButton>
+</ToggleButtonGroup>
+
+// ✅ Uncontrolled mode
+<ToggleButtonGroup defaultSelectedKeys={['day']}>
+  <ToggleButton id="day">Day</ToggleButton>
+</ToggleButtonGroup>
+```
+
+### Styling Overrides Not Applying
+
+```css
+/* ❌ May not have enough specificity */
+.my-custom-item {
+  background-color: red;
+}
+
+/* ✅ Use data attributes with className for higher specificity */
+.my-toggle-group [data-selected] {
+  background-color: red;
+}
+```
+
+### Keyboard Navigation Not Working
+
+```css
+/* ❌ Don't remove focus outlines without replacement */
+[data-focus-visible] {
+  outline: none;
+}
+
+/* ✅ Provide visible focus indicator */
+.my-toggle-group [data-focus-visible] {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+```
+
+## Best Practices
+
+### When to Use
+
+- ✅ For grouped contextual actions — two or more closely related actions that belong together (e.g. Bold / Italic / Underline, Align Left / Center / Right)
+- ✅ For compact action grouping — related actions in space-constrained layouts (e.g. Undo / Redo, Zoom In / Out / Reset)
+- ✅ For multi-select scenarios — when users need to select multiple options simultaneously
+- ❌ For unrelated actions that perform disconnected tasks without shared context
+- ❌ For more than 5 choices — cognitive overload; consider a **Select** instead
+- ❌ When actions require strong visual distinction (e.g. Save vs. Delete)
+- ❌ When selecting an option leads to a different page or workflow — use navigation instead
+- ❌ For mutually exclusive content views (e.g. Monthly / Yearly) — use **SegmentedController** instead
+
+### Keep Variants Consistent
+
+Avoid mixing different content types (text-only, icon-only, icon+text) within the same group. Mixing styles creates visual noise and makes the set feel fragmented rather than unified.
+
+### Balance Label Lengths
+
+Keep button labels of similar length. Large differences in text length cause irregular button widths and make the group appear uneven. Prefer short, concise wording.
+
+### Alignment
+
+Align the group to reflect its relationship to surrounding content:
+
+- **Left** — when the group controls content directly below or within the same column (dashboards, tables).
+- **Center** — when the group acts as a prominent toggle affecting an entire section or page.
+- **Right** — when the group represents utility or contextual controls (e.g. grid/list view toggle).
+
+### Label Guidelines
+
+- Use **title case**: capitalize the first letter of each word, except short prepositions.
+- Keep labels to one or two words. Omit articles (a, an, the) and filler words.
+- Prefer action-focused or descriptive language that communicates the option instantly.
+
+### Icon-Only Items
+
+Use icon-only items only when the icon's meaning is universally recognized. Always provide an `aria-label` on each icon-only `ToggleButton`:
+
+```tsx
+<ToggleButton id="list" aria-label="List view">
+  <Icon icon="bulleted-list" />
+</ToggleButton>
+```
+
+## Props
+
+```tsx
+<ToggleButtonGroup>
+  <ToggleButton />
+  {/* ... */}
+</ToggleButtonGroup>
+```
+
+### ToggleButtonGroup
+
+<ArgTypes of={Stories.Props} />
+
+### ToggleButton
+
+<ArgTypes of={Stories.ToggleButtonProps} />

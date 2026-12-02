@@ -1,0 +1,84 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+coverage
+coverage-html
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+configs/*.d.mts
+configs/*.d.mts.map
+pnpm-publish-summary.json
+
+# Compiled README files
+packages/@bento/**/README.md
+
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+
+!.vscode/*
+storybook-static
+debug-storybook.log
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# When you a test failure, vitest automatically generates a screenshot of the
+# failure. This is the folder where the screenshots are stored.
+packages/@bento/**/test/__screenshots__/
+packages/dev/**/test/__screenshots__/
+packages/@gosite/**/test/__screenshots__/**/*-darwin.png
+
+# When running testing with VITE_NODE_DEBUG_DUMP=true it generates a .vite-node
+# folder dump folder of all the compiled assets.
+.vite-node
+
+.vitest/
+
+# Claude
+.claude/settings.local.json
+.claude/worktrees
+CLAUDE.local.md
+
+# Nx
+.nx/cache
+.nx/workspace-data
+
+# Zed
+.zed
+
+.nx/polygraph
+
+# Bundle analysis reports and generated consumer fixtures
+.bundle-analysis/

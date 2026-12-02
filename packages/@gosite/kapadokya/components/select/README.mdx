@@ -1,0 +1,62 @@
+---
+title: Select
+description: Select is a dropdown for picking one or more values from a list of options. It renders a labeled trigger and a popover listbox, supports single and multiple selection, and submits naturally inside a form.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './select.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Features
+
+- **Composable interior**: Compose `Label`, a `Button slot="trigger"`, `SelectOptions`, and optional `Text` / `FieldError`. Nothing is added for you, and what you write keeps the order you wrote it in
+- **Trigger and options**: An empty `Button slot="trigger"` renders the selected value and a chevron from the field. `SelectOptions` is the list in the popover the Select opens: it takes `ListBox` props (including `items` with a render function for a dynamic collection) plus `popoverProps` for the overlay. Write `Popover`, `Content`, and `ListBox` yourself to replace the whole overlay
+- **Composed in another field**: Use `variant="control"` to sit inside another field's `Group`, as a country-code select beside a phone `Input`
+- **Single or multiple selection**: Set `selectionMode="multiple"` to allow multiple values
+- **Controlled or uncontrolled**: Use `value` and `onChange` for controlled state, or `defaultValue` for uncontrolled
+- **Validation states**: Use `isInvalid` with a `FieldError` and `isDisabled` for validation and disabled state
+- **Sizes**: The field is a `SizeProvider`. `size` (`sm`, `md`, `lg`) sets the label, trigger, and options, which open at the same size even though they render in a portal. Without it, the Select follows the surrounding scope
+- **Form integration**: Set `name` and the value submits as part of a native `<form>` (multiple values submit as repeated entries)
+- **React Aria integration**: Built on React Aria Select for accessibility, keyboard navigation, and typeahead
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Props
+
+```tsx
+<Select>
+  <Label />
+  <Button slot="trigger" />
+  <Text slot="description" />
+  <SelectOptions>
+    <SelectItem />
+  </SelectOptions>
+  <FieldError />
+</Select>
+```
+
+### Select
+
+<ArgTypes of={Stories.Props} />
+
+### SelectOptions
+
+<ArgTypes of={Stories.SelectOptionsProps} />
+
+### SelectValue
+
+<ArgTypes of={Stories.SelectValueProps} />
+
+### SelectItem
+
+<ArgTypes of={Stories.SelectItemProps} />

@@ -1,0 +1,71 @@
+---
+title: Tooltip
+description: The Tooltip component displays a description of an element on hover or focus.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './tooltip.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+Tooltips appear after a short delay when hovering, and immediately when the element receives focus.
+Once a tooltip has been shown, subsequent tooltips appear without delay.
+
+`TooltipTrigger` wraps a focusable element and a `<Tooltip>`, handling hover/focus state and positioning automatically.
+
+## Features
+
+- `overlay` elevation panel positioned relative to its trigger, with an optional arrow
+- Flips and shifts to stay in the viewport
+- Configurable open and close delays
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Customization
+
+`className` and `style` apply to the tooltip panel.
+
+## Accessibility
+
+### Keyboard
+
+| Key      | Action                                                     |
+| -------- | ---------------------------------------------------------- |
+| `Tab`    | Moves focus to the focusable element and shows the tooltip |
+| `Escape` | Closes the tooltip                                         |
+
+### ARIA
+
+- The tooltip uses `role="tooltip"` and is associated with its focusable element via `aria-describedby`
+
+## Best Practices
+
+- Keep tooltip content short and informative.
+- Tooltips are not shown on touch screen interactions. Ensure your UI is usable without tooltips.
+- Do not place interactive content inside tooltips. Use a `Popover` instead.
+
+## Props
+
+```tsx
+<TooltipTrigger>
+  <Button />
+  <Tooltip placement="bottom" />
+</TooltipTrigger>
+```
+
+### Tooltip
+
+<ArgTypes of={Stories.Props} />
+
+### TooltipTrigger
+
+<ArgTypes of={Stories.TooltipTriggerProps} />

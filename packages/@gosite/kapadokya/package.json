@@ -1,0 +1,125 @@
+{
+  "name": "@gosite/kapadokya",
+  "version": "0.12.2",
+  "description": "The GoSite Kapadokya design component library",
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "bundle-size:build": "node ../../../scripts/bundle-analysis.ts --package-from-cwd",
+    "bundle-size:check": "node ../../../scripts/bundle-analysis.ts --package-from-cwd --check",
+    "watch": "tsdown --watch",
+    "test": "vitest run --project=SSR --project=Browser --coverage",
+    "test:node": "vitest run --project=SSR",
+    "test:node:update": "vitest run --project=SSR --update",
+    "test:browser": "vitest run --project=Browser",
+    "test:browser:update": "vitest run --project=Browser --update",
+    "test:browser:ui": "vitest --project=Browser --browser.headless=false",
+    "test:visual": "vitest run --project=Visual --passWithNoTests --coverage.enabled=false",
+    "test:visual:update": "vitest run --project=Visual --update",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "storybook": "storybook dev -p 6006  --no-open",
+    "build-storybook": "storybook build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmetahin/kapadokya.git",
+    "directory": "packages/@gosite/kapadokya"
+  },
+  "keywords": [
+    "component",
+    "design",
+    "library",
+    "gosite"
+  ],
+  "author": "GoSite Kapadokya",
+  "license": "MIT",
+  "homepage": "https://www.gosite.tr",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "dependencies": {
+    "@bento/icon": "workspace:^",
+    "@bento/svg-parser": "workspace:^",
+    "@bento/use-data-attributes": "workspace:^",
+    "@types/d3-scale": "^4.0.9",
+    "@internationalized/date": "^3.12.4",
+    "@react-aria/focus": "^3.22.1",
+    "@react-aria/utils": "catalog:",
+    "@visx/axis": "^4.0.1-alpha.0",
+    "@visx/grid": "^4.0.1-alpha.0",
+    "@visx/group": "^4.0.1-alpha.0",
+    "@visx/mock-data": "^4.0.1-alpha.0",
+    "@visx/responsive": "^4.0.1-alpha.0",
+    "@visx/scale": "^4.0.1-alpha.0",
+    "@visx/shape": "^4.0.1-alpha.0",
+    "@visx/tooltip": "^4.0.1-alpha.0",
+    "@visx/xychart": "^4.0.1-alpha.0",
+    "cva": "npm:class-variance-authority@^0.7.1",
+    "embla-carousel": "^9.0.0-rc04",
+    "embla-carousel-accessibility": "^9.0.0-rc04",
+    "embla-carousel-react": "^9.0.0-rc04",
+    "react-aria": "catalog:",
+    "react-aria-components": "^1.22.1"
+  },
+  "devDependencies": {
+    "react": "catalog:",
+    "tsdown": "catalog:",
+    "vitest-browser-react": "catalog:",
+    "@tsdown/css": "catalog:",
+    "assume": "^2.3.0",
+    "@gosite/generate-cdn-url": "workspace:^",
+    "vitest": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@bento/storybook-addon-helpers": "workspace:^",
+    "rolldown": "^1.3.3",
+    "react-dom": "catalog:",
+    "@types/react": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "18.x || 19.x",
+    "react-dom": "18.x || 19.x"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./*": {
+      "import": {
+        "types": "./dist/exports/*.d.mts",
+        "default": "./dist/exports/*.mjs"
+      },
+      "require": {
+        "types": "./dist/exports/*.d.cts",
+        "default": "./dist/exports/*.cjs"
+      }
+    }
+  },
+  "imports": {
+    "#components/*": "./components/*/src/index.tsx",
+    "#test/*": "./test/*",
+    "#types/*": "./types/*",
+    "#utils/*": "./utils/*"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "bugs": {
+    "url": "https://github.com/ahmetahin/kapadokya/issues"
+  }
+}

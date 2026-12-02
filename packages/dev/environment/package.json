@@ -1,0 +1,69 @@
+{
+  "name": "@bento/environment",
+  "private": true,
+  "version": "0.1.4",
+  "description": "Setup a custom environment for your Bento application",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "lint": "biome lint",
+    "prepublishOnly": "node ../../../scripts/compile-readme.ts",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmetahin/kapadokya.git"
+  },
+  "keywords": [
+    "application",
+    "bento",
+    "component",
+    "configure",
+    "environment",
+    "library",
+    "react"
+  ],
+  "author": "GoSite Kapadokya",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ahmetahin/kapadokya/issues"
+  },
+  "homepage": "https://github.com/ahmetahin/kapadokya#readme",
+  "files": [
+    "dist",
+    "src",
+    "package.json"
+  ],
+  "dependencies": {
+    "@bento/box": "workspace:*",
+    "@bento/slots": "workspace:*",
+    "ts-deepmerge": "^8.0.0",
+    "use-deep-compare": "^1.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "vitest-browser-react": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "18.x || 19.x",
+    "react-dom": "18.x || 19.x"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  }
+}

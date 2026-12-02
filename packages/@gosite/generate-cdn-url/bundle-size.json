@@ -1,0 +1,7 @@
+{
+  "outputBudget": 37632,
+  "consumerBudgets": {
+    "entry:@gosite/generate-cdn-url": 1152,
+    "export:@gosite/generate-cdn-url#generateCdnUrl": 1280
+  }
+}

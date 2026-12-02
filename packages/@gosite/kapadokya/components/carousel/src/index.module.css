@@ -1,0 +1,96 @@
+.container {
+  --_carousel-space-sm: var(--size-space-020, calc(var(--ux-1sbfig8, 0.25rem) * 1));
+  --_carousel-space-lg: var(--size-space-070, calc(var(--ux-1sbfig8, 0.25rem) * 3));
+  --_carousel-edge-fade-width: var(--_carousel-space-lg);
+  --_carousel-edge-clear-width: calc(var(--_carousel-space-lg) + var(--_carousel-space-sm));
+  --_carousel-edge-bg: var(--color-surface-background-base, var(--ux-cao06b, Canvas));
+  --mask-fade-direction-start: to left;
+  --mask-fade-direction-end: to right;
+
+  position: relative;
+}
+
+.container:where(:dir(rtl)) {
+  --icon-direction: scaleX(-1);
+  --mask-fade-direction-start: to right;
+  --mask-fade-direction-end: to left;
+}
+
+.viewport {
+  overflow: hidden;
+  position: relative;
+}
+
+.edgeMask {
+  background: transparent;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.edgeMask::before,
+.edgeMask::after {
+  content: "";
+  background: var(--_carousel-edge-bg);
+  width: calc(var(--_carousel-edge-clear-width) + var(--_carousel-edge-fade-width));
+  transition: opacity 200ms ease;
+  mask-image: linear-gradient(
+    var(--mask-fade-direction-start),
+    transparent 0,
+    transparent calc(var(--_carousel-edge-clear-width)),
+    black calc((var(--_carousel-edge-clear-width) + var(--_carousel-edge-fade-width))),
+    black 100%
+  );
+}
+
+.edgeMask::after {
+  mask-image: linear-gradient(
+    var(--mask-fade-direction-end),
+    transparent 0,
+    transparent calc(var(--_carousel-edge-clear-width)),
+    black calc((var(--_carousel-edge-clear-width) + var(--_carousel-edge-fade-width))),
+    black 100%
+  );
+}
+
+.edgeMask:where(.hideFirst)::before,
+.edgeMask:where(.hideLast)::after {
+  opacity: 0;
+}
+
+:where(.slide) {
+  flex-shrink: 0;
+  flex-grow: 0;
+  max-width: calc(100% - var(--_carousel-space-lg) * 2);
+  width: 100%;
+}
+
+.prev,
+.next {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition:
+    opacity 200ms ease,
+    visibility 200ms ease;
+  visibility: visible;
+  opacity: 1;
+}
+
+:where(.prev, .next) [data-icon] {
+  transform: var(--icon-direction);
+}
+
+.next {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+}
+
+.prev:where(.hide),
+.next:where(.hide) {
+  cursor: inherit;
+  visibility: hidden; /* removes buttons from accessibility tree */
+  opacity: 0;
+}

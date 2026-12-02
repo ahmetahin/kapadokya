@@ -1,0 +1,129 @@
+import { Icon } from '#components/icon';
+import { Flex } from '#components/layout/flex';
+import { Input } from '#components/input';
+import { NumberField } from '#components/number-field';
+import { Select, SelectItem, SelectValue } from '#components/select';
+import { Content, Group } from '#components/structure';
+import { Popover } from '#components/popover';
+import { ListBox } from '#components/listbox';
+import { Button } from '#components/button';
+import { type CalendarDate, DateFormatter, getLocalTimeZone } from '@internationalized/date';
+import { useCallback, useContext, useMemo } from 'react';
+import {
+  CalendarStateContext as RACCalendarStateContext,
+  RangeCalendarStateContext as RACRangeCalendarStateContext,
+  useLocale,
+  type Key as RACKey
+} from 'react-aria-components';
+import styles from './index.module.css';
+
+/**
+ * Previous/next navigation arrow (RAC `slot`). `hidden` renders an inert, space-retaining
+ * placeholder so inward-facing arrows in a multi-month layout keep the controls centered.
+ */
+export function NavButton(props: { direction: 'previous' | 'next'; hidden?: boolean }) {
+  const { direction, hidden = false } = props;
+  // Slot is always set (RAC requires it); navHidden's visibility:hidden makes the placeholder inert.
+  return (
+    <Button
+      slot={direction}
+      aria-label={direction === 'previous' ? 'Previous' : 'Next'}
+      className={hidden ? styles.navHidden : undefined}
+    >
+      <Icon icon={direction === 'previous' ? 'chevron-left' : 'chevron-right'} />
+    </Button>
+  );
+}
+
+/**
+ * Editable month/year controls for the month `offset` months into the visible range. Subtracting
+ * `offset` on change keeps the edit anchored to the first visible month.
+ */
+export function MonthHeading(props: { offset: number }) {
+  const { offset } = props;
+  const calendarState = useContext(RACCalendarStateContext);
+  const rangeState = useContext(RACRangeCalendarStateContext);
+  const state = calendarState ?? rangeState;
+  if (!state) return null;
+
+  return (
+    <MonthControls
+      date={state.visibleRange.start.add({ months: offset })}
+      onChange={function changeMonth(date) {
+        state.setFocusedDate(date.subtract({ months: offset }));
+      }}
+    />
+  );
+}
+
+interface MonthControlsProps {
+  /** Month displayed by the controls. */
+  date: CalendarDate;
+
+  /** Navigate after a month selection or committed year edit. */
+  onChange: (date: CalendarDate) => void;
+}
+
+export function MonthControls({ date: displayDate, onChange }: MonthControlsProps) {
+  const { locale } = useLocale();
+  const monthNames = useMemo(
+    function computeMonthNames() {
+      const formatter = new DateFormatter(locale, { month: 'long', calendar: displayDate.calendar.identifier });
+      return Array.from({ length: displayDate.calendar.getMonthsInYear(displayDate) }, function monthName(_, index) {
+        return formatter.format(displayDate.set({ month: index + 1, day: 1 }).toDate(getLocalTimeZone()));
+      });
+    },
+    [locale, displayDate.calendar.identifier, displayDate.era, displayDate.year]
+  );
+
+  const handleMonthChange = useCallback(
+    function handleMonthChange(key: RACKey | null) {
+      if (key !== null) onChange(displayDate.set({ month: Number(key) }));
+    },
+    [displayDate, onChange]
+  );
+
+  const handleYearChange = useCallback(
+    function handleYearChange(year: number) {
+      if (Number.isFinite(year)) {
+        onChange(displayDate.set({ year }));
+      }
+    },
+    [displayDate, onChange]
+  );
+
+  return (
+    <Flex direction="row" gap="sm" alignItems="center" justifyContent="center" wrap="wrap">
+      <Select aria-label="Month" value={String(displayDate.month)} onChange={handleMonthChange}>
+        <Group alignItems="center">
+          <Button slot="trigger">
+            <SelectValue />
+            <Icon icon="chevron-down" />
+          </Button>
+        </Group>
+        <Popover hideArrow>
+          <Content blockPadding="xs" inlinePadding="0">
+            <ListBox>
+              {monthNames.map(function mapMonthNames(name, index) {
+                return (
+                  <SelectItem key={index + 1} id={String(index + 1)}>
+                    {name}
+                  </SelectItem>
+                );
+              })}
+            </ListBox>
+          </Content>
+        </Popover>
+      </Select>
+      <NumberField
+        aria-label="Year"
+        formatOptions={{ useGrouping: false, maximumFractionDigits: 0 }}
+        value={displayDate.year}
+        onChange={handleYearChange}
+        className={styles.yearField}
+      >
+        <Input />
+      </NumberField>
+    </Flex>
+  );
+}

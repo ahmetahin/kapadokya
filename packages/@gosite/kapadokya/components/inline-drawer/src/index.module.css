@@ -1,0 +1,48 @@
+.inlineDrawer {
+  overflow: hidden;
+}
+
+/* Collapse-axis size for the sidebar-rail pattern (min/max set). Accordions leave
+   these `auto` and let the panel drive the size instead. */
+.inlineDrawer:where([data-placement="left"], [data-placement="right"]) {
+  inline-size: var(--_min-size, auto);
+}
+
+.inlineDrawer[data-expanded]:where([data-placement="left"], [data-placement="right"]) {
+  inline-size: var(--_max-size, auto);
+}
+
+.inlineDrawer:where([data-placement="top"], [data-placement="bottom"]) {
+  block-size: var(--_min-size, auto);
+}
+
+.inlineDrawer[data-expanded]:where([data-placement="top"], [data-placement="bottom"]) {
+  block-size: var(--_max-size, auto);
+}
+
+.inlineDrawer:where([data-placement="left"], [data-placement="right"]) > .panel {
+  inline-size: var(--disclosure-panel-width, auto);
+}
+
+.inlineDrawer:where([data-placement="top"], [data-placement="bottom"]) > .panel {
+  block-size: var(--disclosure-panel-height, auto);
+}
+
+.inlineDrawer,
+.inlineDrawer > .panel {
+  transition:
+    inline-size 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    block-size 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.inlineDrawer[data-animate="false"],
+.inlineDrawer[data-animate="false"] > .panel {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inlineDrawer,
+  .inlineDrawer > .panel {
+    transition: none;
+  }
+}

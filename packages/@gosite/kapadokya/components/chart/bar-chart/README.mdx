@@ -1,0 +1,126 @@
+---
+title: Bar Chart
+description: A flexible, accessible, and design-aligned data visualization solution for displaying single or multi-series bar charts.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './bar-chart.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Features
+
+- **Single and multi-series support**: Display one or multiple data series with grouped bars
+- **Vertical and horizontal orientations**: Choose the best layout for your data and use case
+- **Responsive behavior**: Auto-sizing with horizontal scrolling for many data points, sticky axes
+- **Design system alignment**: 8px border radius, 12px bar width (1.5 GU), consistent spacing
+- **Interactive tooltips**: Hover to see exact values, with smart positioning and scroll-awareness
+- **Customizable axes**: Control gridlines, tick marks, axis titles, and tick formatting
+- **Custom domains**: Set explicit x and y ranges for controlled scales across multiple charts
+- **RTL support**: Full right-to-left layout support for international audiences _(in development)_
+- **Accessibility ready**: Keyboard navigation, screen reader support, and semantic HTML
+- **TypeScript support**: Fully typed with comprehensive prop interfaces
+- **VisX integration**: Leverages VisX primitives for scales, axes, shapes, and responsive layout
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Design System Alignment
+
+### Spacing and Sizing
+
+- **Bar width**: 12px (1.5 grid units)
+- **Bar padding** (multi-series): 4px between bars within a group
+- **Group gap**: Minimum 24px between bar groups
+- **Border radius**: 8px on all bars
+- **Margins**: 20px top/right, 60px bottom/left for axes and labels
+
+### Responsive Behavior
+
+- **Auto-sizing**: Uses VisX's `useParentSize` hook to adapt to container width
+- **Horizontal scrolling**: When data points exceed available width, the chart becomes horizontally scrollable
+- **Sticky y-axis**: The y-axis remains visible during horizontal scroll
+- **Minimum spacing**: Group gaps never fall below 24px, triggering scroll instead
+
+## Accessibility
+
+- **Keyboard navigation**: Bar groups are keyboard accessible with `tabIndex={0}` and `role="group"`
+- **Screen reader support**: Semantic HTML structure with proper ARIA attributes
+- **Tooltips**: Show on both hover and focus for keyboard users
+
+## Performance Considerations
+
+### Rendering Strategy
+
+The component uses VisX primitives for optimal SVG rendering:
+
+- **Scales**: VisX's `scaleBand` and `scaleLinear` for efficient coordinate mapping
+- **Grouped rendering**: Bars are rendered in SVG `<Group>` elements for logical organization
+- **Responsive sizing**: `useParentSize` hook provides efficient resize detection with debouncing (15ms)
+
+### Scrolling Strategy
+
+- **Vertical charts**: Horizontal scrolling when many data points exceed container width
+- **Horizontal charts**: Vertical scrolling when many categories exceed container height
+- **Sticky axes**: Positioned absolutely to remain visible during scroll
+
+### Recommendations
+
+- For charts with **many data points** (>20), consider enabling horizontal scroll (default behavior)
+- For **horizontal bar charts**, vertical scrolling is more mobile-friendly than horizontal
+- Use **custom domains** to maintain consistent scales across multiple charts
+- **Tooltips** use absolute positioning and scroll-aware calculations for accurate placement
+
+## Development Status
+
+The BarChart component is in active development. Current focus areas:
+
+- ✅ Single and multi-series support
+- ✅ Vertical and horizontal orientations
+- ✅ Responsive behavior with sticky axes
+- ✅ Interactive tooltips
+- ✅ Custom domains
+- ✅ Design system alignment
+- 🚧 RTL compatibility (axis rendering and spacing refinement)
+- 🚧 Tick mark positioning improvements
+- 🚧 Additional customization options (tick formatting, axis configuration)
+
+## Troubleshooting
+
+### Bars Not Showing
+
+If bars are not visible:
+
+1. **Check data**: Ensure `series` array has data and `xAccessor`/`yAccessor` return valid values
+2. **Check domains**: Verify `yDomain` (if set) includes your data values
+3. **Check dimensions**: Ensure container has non-zero width and height
+
+### Tooltip Positioning Issues
+
+If tooltips appear in the wrong location:
+
+1. **Check scroll position**: The component accounts for horizontal scroll automatically
+2. **Check container**: Ensure the chart container is not transformed or positioned in a complex layout
+3. **Verify event targets**: Tooltips use mouse event coordinates and bar group positions
+
+### Performance Issues
+
+For better performance:
+
+1. **Limit data points**: Consider pagination or filtering for very large datasets (>100 points)
+2. **Debounce resize**: The default 15ms debounce on `useParentSize` balances smoothness and performance
+3. **Simplify tooltips**: If tooltips are complex, consider using simpler content or disabling them
+
+## Props
+
+### BarChart
+
+<ArgTypes of={Stories.Props} />

@@ -1,0 +1,59 @@
+{
+  "name": "site",
+  "targets": {
+    "build": {
+      "dependsOn": [
+        "^build",
+        { "target": "build", "projects": ["@gosite/kapadokya"] }
+      ],
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/site",
+        "command": "next build"
+      },
+      "inputs": ["default", "^default", { "env": "GITHUB_PAGES" }],
+      "outputs": ["{projectRoot}/.next", "{projectRoot}/out"],
+      "cache": true
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "cd packages/@gosite/kapadokya && pnpm run watch",
+          "cd apps/site && next dev"
+        ],
+        "parallel": true
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/site",
+        "command": "next start"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/site",
+        "command": "biome check"
+      },
+      "cache": true
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/site",
+        "command": "vitest run"
+      },
+      "cache": true
+    },
+    "typecheck": {
+      "dependsOn": [
+        { "target": "typecheck", "projects": "*" },
+        { "target": "build", "projects": ["@bento/block-explorer"] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+---
+title: Button
+description: The Button component allows users to initiate actions or submit forms with a single click
+---
+
+import { Meta, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './button.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+Buttons trigger actions. To navigate, use `LinkButton`; `isExternal` adds an icon and opens a new tab.
+For selection, use `ChipGroup` for filters or `ToggleButtonGroup` for a set of options.
+
+`CloseButton` dismisses an overlay: it defaults to `slot="close"` and renders an `x` icon labelled "Close".
+
+Inside a field `Group`, `slot="control"` and `slot="trigger"` take their look and size from the field.
+The `control` variant also works standalone; `trigger` is a field part only.
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Props
+
+### Button
+
+<ArgTypes of={Stories.Props} />
+
+### LinkButton
+
+<ArgTypes of={Stories.LinkButtonProps} />
+
+### CloseButton
+
+<ArgTypes of={Stories.CloseButtonProps} />

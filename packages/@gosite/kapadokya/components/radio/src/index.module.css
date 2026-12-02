@@ -1,0 +1,83 @@
+.radioGroup {
+  --radio-size: 1.25rem;
+  --radio-dot-size: 0.5rem;
+  --radio-critical-color: var(--color-feedback-critical-strong, var(--ux-1marogz, #ae1302));
+}
+
+.radio {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio:where([data-disabled]) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.indicator {
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 50%;
+  background: var(--color-input-background-default, var(--ux-1nu8itt, #fff));
+  border-color: var(--color-input-border-default, var(--ux-by6mab, #767676));
+  box-sizing: border-box;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
+  position: relative;
+  pointer-events: none;
+}
+
+.indicator:where(.radio[data-selected] *) {
+  background: var(--color-input-background-selected, var(--ux-sywk25, #1bdbdb));
+  border-color: var(--color-input-border-selected, var(--ux-77zzwv, #1bdbdb));
+}
+
+.indicator:where(.radio[data-pressed]:not([data-disabled]) *) {
+  transform: scale(0.95);
+}
+
+.indicator:where(.radio[data-focused] *) {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+  border-color: var(--color-input-border-hovered, var(--ux-1bdyuno, #00a4a6));
+}
+
+.indicator:where(.radio[data-hovered]:not([data-disabled]) *) {
+  border-color: var(--color-input-border-hovered, var(--ux-1bdyuno, #00a4a6));
+}
+
+.indicator:where(.radio[data-selected] *)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--radio-dot-size);
+  height: var(--radio-dot-size);
+  border-radius: 50%;
+  background-color: var(--color-input-text-selected, var(--ux-1lw8azc, #111111));
+}
+
+.indicator:where(.radioGroup[data-invalid] .radio[data-selected] *) {
+  background-color: var(--radio-critical-color);
+}
+
+.indicator:where(.radioGroup[data-invalid] *) {
+  border-color: var(--radio-critical-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition-property: border-color, background-color;
+  }
+
+  .indicator:where(.radio[data-pressed]:not([data-disabled]) *) {
+    transform: none;
+  }
+}

@@ -1,0 +1,56 @@
+---
+title: Structure primitives
+description: Generic structural containers for composing a component's interior.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './structure.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+**Shared structural containers.** These generic, layout-only components are the building blocks for composing a component's interior (a `Modal`, a card, a panel). They are semantic containers built on `Flex`, so they accept the same layout props (`direction`, `gap`, `alignItems`, `justifyContent`, `padding`, ...).
+
+- **`Content`** — the primary body region (a `<section>`, a column that grows to fill).
+- **`Header`** — the top region: title area and optional trailing close (a `<header>` row that spaces its contents apart).
+- **`Footer`** — the bottom region: secondary content and/or actions (a `<footer>` row that spaces its contents apart).
+- **`ButtonGroup`** - a cluster of related actions (a wrapping row with `role="group"`). Overlay parents like `Modal` adopt it with end alignment and padding.
+- **`Group`** — semantic grouping container for field item controls. A parent field injects the box chrome.
+- **`CornerActions`** - an always-visible structural row for actions placed at a surface corner.
+
+## Hybrid styling
+
+Each container works in two modes:
+
+- **Standalone** - with no parent context it renders with its own structural defaults and looks the same everywhere.
+- **Adopted** - inside a parent that provides its context (e.g. `Modal`), it picks up that parent's styling and spacing automatically. Consumer props still win over the adopted defaults.
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Props
+
+### Content
+
+<ArgTypes of={Stories.ContentProps} />
+
+### Header
+
+<ArgTypes of={Stories.HeaderProps} />
+
+### Footer
+
+<ArgTypes of={Stories.FooterProps} />
+
+### ButtonGroup
+
+<ArgTypes of={Stories.ButtonGroupProps} />
+
+### Group
+
+<ArgTypes of={Stories.GroupProps} />
+
+### CornerActions
+
+<ArgTypes of={Stories.CornerActionsProps} />

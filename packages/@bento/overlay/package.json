@@ -1,0 +1,89 @@
+{
+  "name": "@bento/overlay",
+  "version": "0.1.1",
+  "description": "Overlay primitive for creating layered UI experiences like modals, drawers, and popups",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "scripts": {
+    "build": "tsdown",
+    "bundle-size:build": "node ../../../scripts/bundle-analysis.ts --package-from-cwd",
+    "bundle-size:check": "node ../../../scripts/bundle-analysis.ts --package-from-cwd --check",
+    "lint": "biome lint",
+    "prepublishOnly": "node ../../../scripts/compile-readme.ts",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmetahin/kapadokya.git"
+  },
+  "keywords": [
+    "accessibility",
+    "aria",
+    "bento",
+    "component",
+    "dialog",
+    "drawer",
+    "library",
+    "modal",
+    "overlay",
+    "popup",
+    "react"
+  ],
+  "author": "GoSite Kapadokya",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ahmetahin/kapadokya/issues"
+  },
+  "homepage": "https://github.com/ahmetahin/kapadokya#readme",
+  "files": [
+    "dist",
+    "src",
+    "package.json"
+  ],
+  "dependencies": {
+    "@bento/box": "workspace:^0.2.0",
+    "@bento/error": "workspace:^",
+    "@bento/slots": "workspace:^",
+    "@bento/use-props": "workspace:^0.2.1",
+    "@react-aria/overlays": "^3.32.1",
+    "@react-stately/overlays": "^3.7.1"
+  },
+  "devDependencies": {
+    "@bento/button": "workspace:^",
+    "tsdown": "catalog:",
+    "@bento/text": "workspace:^",
+    "vitest-browser-react": "catalog:",
+    "vitest": "catalog:",
+    "@bento/scroll-lock": "workspace:^",
+    "@bento/portal": "workspace:^",
+    "@types/react-dom": "catalog:",
+    "@bento/dismiss": "workspace:^",
+    "@types/react": "catalog:",
+    "@bento/focus-lock": "workspace:^",
+    "@bento/container": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "18.x || 19.x",
+    "react-dom": "18.x || 19.x"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

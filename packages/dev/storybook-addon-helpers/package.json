@@ -1,0 +1,81 @@
+{
+  "name": "@bento/storybook-addon-helpers",
+  "private": true,
+  "version": "0.3.1",
+  "description": "Build-time Storybook preset that generates CSF and prop docs from TypeScript types",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "scripts": {
+    "build": "tsdown",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "accessibility",
+    "aria",
+    "component",
+    "library",
+    "react",
+    "storybook",
+    "kapadokya"
+  ],
+  "author": "GoSite Kapadokya",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "src",
+    "package.json"
+  ],
+  "dependencies": {
+    "camelcase": "^10.0.0",
+    "typescript": "catalog:"
+  },
+  "devDependencies": {
+    "vitest": "catalog:",
+    "react": "catalog:",
+    "tsdown": "catalog:",
+    "@types/react": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "@storybook/react-vite": "^10.6.5",
+    "storybook": "^10.6.1"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./docs": {
+      "import": {
+        "types": "./dist/docs.d.mts",
+        "default": "./dist/docs.mjs"
+      },
+      "require": {
+        "types": "./dist/docs.d.cts",
+        "default": "./dist/docs.cjs"
+      }
+    },
+    "./runtime": {
+      "import": {
+        "types": "./dist/runtime.d.mts",
+        "default": "./dist/runtime.mjs"
+      },
+      "require": {
+        "types": "./dist/runtime.d.cts",
+        "default": "./dist/runtime.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  }
+}

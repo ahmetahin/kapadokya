@@ -1,0 +1,68 @@
+---
+title: Calendar
+description: Accessible calendar grids for selecting a single date (Calendar) or a date range (RangeCalendar), built on React Aria.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './calendar.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Features
+
+- Single-date (`Calendar`) and range (`RangeCalendar`) grids built on React Aria
+- Month dropdown plus a typeable year input in the header for fast navigation
+- Keyboard navigable and screen-reader announced
+- `minValue` / `maxValue` bounds and `isDateUnavailable` per-day disabling
+- Date-only values via `@internationalized/date`'s `CalendarDate`
+
+## Installation
+
+```bash
+npm install @gosite/kapadokya
+```
+
+## Working with dates
+
+`Calendar` values are `CalendarDate` objects. Import the date primitives you need from the `@gosite/kapadokya/date` subpath:
+
+```tsx
+import { parseDate, today, getLocalTimeZone } from '@gosite/kapadokya/date';
+import { Calendar } from '@gosite/kapadokya';
+
+<Calendar aria-label="Date" defaultValue={parseDate('2024-03-15')} />;
+<Calendar aria-label="Today" defaultValue={today(getLocalTimeZone())} />;
+```
+
+`@gosite/kapadokya/date` re-exports [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/), the package behind these date primitives.
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Accessibility
+
+- Arrow keys move by day; PageUp/PageDown by month; Home/End to row edges
+- Focus-visible outline; disabled days are not focusable
+- Out-of-month days are hidden and are not selectable
+- Unavailable days are struck through; days outside the date bounds render at reduced opacity
+
+## Best Practices
+
+- Always provide an `aria-label` on standalone calendars.
+- Use `isDateUnavailable` for scattered disabled days; use `minValue` / `maxValue` for contiguous bounds.
+
+## Troubleshooting
+
+- Dates not formatting per locale? Ensure the app is wrapped in `<I18nProvider locale="…">`.
+
+## Props
+
+### Calendar
+
+<ArgTypes of={Stories.Props} />
+
+### RangeCalendar
+
+<ArgTypes of={Stories.RangeCalendarProps} />

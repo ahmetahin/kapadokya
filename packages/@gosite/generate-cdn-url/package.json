@@ -1,0 +1,60 @@
+{
+  "name": "@gosite/generate-cdn-url",
+  "version": "0.0.1",
+  "description": "Generates CDN URLs for GoSite Kapadokya assets hosted at https://img6.wsimg.com/",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "scripts": {
+    "build": "tsdown",
+    "bundle-size:build": "node ../../../scripts/bundle-analysis.ts --package-from-cwd",
+    "bundle-size:check": "node ../../../scripts/bundle-analysis.ts --package-from-cwd --check",
+    "dev": "tsdown --watch",
+    "lint": "biome lint",
+    "prepublishOnly": "node ../../../scripts/compile-readme.ts",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmetahin/kapadokya.git",
+    "directory": "packages/@gosite/generate-cdn-url"
+  },
+  "keywords": [
+    "gosite",
+    "cdn",
+    "url",
+    "generator",
+    "assets"
+  ],
+  "author": "GoSite Kapadokya",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ahmetahin/kapadokya/issues"
+  },
+  "homepage": "https://www.gosite.tr",
+  "files": [
+    "dist",
+    "src",
+    "package.json"
+  ],
+  "devDependencies": {},
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

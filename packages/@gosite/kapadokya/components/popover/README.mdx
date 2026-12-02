@@ -1,0 +1,68 @@
+---
+title: Popover
+description: The Popover component is an overlay element positioned relative to a trigger element.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './popover.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+`PopoverTrigger` wraps a trigger button and a `<Popover>`, handling open state and positioning automatically.
+Based on RAC `DialogTrigger`. To anchor a popover to an element it doesn't wrap, pass `triggerRef` instead.
+A parent can set `hideArrow` and `containerProps` through `PopoverContext`. Props on `Popover` still win.
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Accessibility
+
+### Keyboard
+
+| Key           | Action                             |
+| ------------- | ---------------------------------- |
+| `Enter/Space` | Opens the popover from its trigger |
+| `Escape`      | Closes the popover                 |
+
+### ARIA
+
+- `role="dialog"` is applied automatically by the underlying React Aria `Dialog`
+- A `Heading slot="title"` labels the dialog via `aria-labelledby`. Without one, a popover inside
+  a `PopoverTrigger` falls back to being labelled by its trigger; standing alone with
+  `triggerRef` it needs an explicit `aria-label`
+
+## Best Practices
+
+- Pass an `aria-label` when anchoring with `triggerRef` instead of wrapping a `PopoverTrigger`,
+  since there is no trigger to borrow the name from.
+- Popover width is determined by its content, and it's recommended to keep it under 400px.
+
+## Props
+
+```tsx
+<PopoverTrigger>
+  <Button />
+  <Popover>
+    <Heading slot="title" />
+    <CloseButton />
+    <Content />
+    {/* ... */}
+  </Popover>
+</PopoverTrigger>
+```
+
+### Popover
+
+<ArgTypes of={Stories.Props} />
+
+### PopoverTrigger
+
+<ArgTypes of={Stories.PopoverTriggerProps} />

@@ -1,0 +1,15 @@
+import { Input, Label, NumberField, Text } from '@gosite/kapadokya';
+
+/**
+ * Compose without stepper `Button`s for a plain numeric input.
+ * @order 5
+ */
+export function HideStepperExample() {
+  return (
+    <NumberField minValue={0} maxValue={100}>
+      <Label>Quantity</Label>
+      <Input placeholder="0" />
+      <Text slot="description">Enter a value between 0 and 100.</Text>
+    </NumberField>
+  );
+}

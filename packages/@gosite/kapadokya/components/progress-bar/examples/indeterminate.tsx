@@ -1,0 +1,16 @@
+import { Box, Label, ProgressBar, Text, type ProgressBarProps } from '@gosite/kapadokya';
+
+/**
+ * Use indeterminate progress while the total is unknown. Value output is hidden automatically.
+ * @order 4
+ */
+export function IndeterminateExample(props: ProgressBarProps) {
+  return (
+    <ProgressBar isIndeterminate {...props}>
+      <Label>Preparing upload…</Label>
+      <Box slot="value" />
+      <Box slot="track" />
+      <Text slot="description">Calculating the total size</Text>
+    </ProgressBar>
+  );
+}

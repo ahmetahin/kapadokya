@@ -1,0 +1,76 @@
+---
+title: SegmentedController
+description: A segmented controller is a linear set of two or more segments, each of which functions as a button. A segmented controller allows users to select options, switch views, or sort elements.
+---
+
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './segmented-controller.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## Customization
+
+### Data Attributes
+
+Components automatically add data attributes for styling different states:
+
+**SegmentedController Container:** `data-disabled`
+
+**SegmentedControllerItem:** `data-selected`, `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`
+
+## Accessibility
+
+### Keyboard Navigation
+
+- **Tab**: Moves focus to/from the segmented controller
+- **Arrow Left/Right**: Move to next/previous segment
+- **Space/Enter**: Select the focused segment
+
+### ARIA Support
+
+- `role="radiogroup"` on the container
+- `role="radio"` on each segment
+- `aria-checked` indicates selection state
+- `aria-disabled` for disabled segments
+- `aria-label` required on the container for screen readers
+
+## Best Practices
+
+### When to Use a Segmented Controller
+
+- When switching between 2-5 related views within the same context
+- When all options should be visible at once
+- When the selection immediately changes the displayed content
+
+### When Not to Use
+
+- For more than 5 options (use Tabs or Select instead)
+- For form input (use RadioGroup instead)
+
+## Props
+
+```tsx
+<SegmentedController>
+  <SegmentedControllerItem />
+  {/* ... */}
+</SegmentedController>
+```
+
+### SegmentedController
+
+<ArgTypes of={Stories.Props} />
+
+### SegmentedControllerItem
+
+<ArgTypes of={Stories.SegmentedControllerItemProps} />

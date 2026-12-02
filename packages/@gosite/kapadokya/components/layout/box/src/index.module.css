@@ -1,0 +1,85 @@
+.box {
+  /* Spacing and rounding scales behind the layout props. See `layout/tokens.ts`. */
+  --_box-space-xs: var(--size-space-xs, calc(var(--ux-1sbfig8, 0.25rem) * 0.5));
+  --_box-space-sm: var(--size-space-sm, calc(var(--ux-1sbfig8, 0.25rem) * 1));
+  --_box-space-md: var(--size-space-md, calc(var(--ux-1sbfig8, 0.25rem) * 2));
+  --_box-space-lg: var(--size-space-lg, calc(var(--ux-1sbfig8, 0.25rem) * 3));
+  --_box-space-xl: var(--size-space-xl, calc(var(--ux-1sbfig8, 0.25rem) * 5));
+  --_box-space-2xl: var(--size-space-2xl, calc(var(--ux-1sbfig8, 0.25rem) * 8));
+
+  --_box-rounding-xs: var(--size-radius-xs, 1px);
+  --_box-rounding-sm: var(--size-radius-sm, 2px);
+  --_box-rounding-md: var(--size-radius-md, 3px);
+  --_box-rounding-lg: var(--size-radius-lg, 6px);
+  --_box-rounding-xl: var(--size-radius-xl, 10px);
+  --_box-rounding-2xl: var(--size-radius-2xl, 20px);
+  --_box-rounding-full: 9999px;
+
+  --_box-bg-base: var(--color-surface-background-base, var(--ux-cao06b, Canvas));
+  --_box-bg-card: var(--color-surface-background-card, color-mix(in oklch, var(--_box-bg-base), white 8%));
+  --_box-bg-raised: var(--color-surface-background-raised, color-mix(in oklch, var(--_box-bg-card), white 8%));
+  --_box-bg-overlay: var(--color-surface-background-overlay, color-mix(in oklch, var(--_box-bg-raised), white 8%));
+  --_box-fg-base: var(
+    --color-surface-text-base,
+    color(
+      from var(--_box-bg-base) xyz clamp(0, (0.36 / y - 1) * infinity, 1) clamp(0, (0.36 / y - 1) * infinity, 1)
+        clamp(0, (0.36 / y - 1) * infinity, 1) /
+      1
+    )
+  );
+  --_box-fg-card: var(--color-surface-text-card, var(--_box-fg-base));
+  --_box-fg-raised: var(--color-surface-text-raised, var(--_box-fg-base));
+  --_box-fg-overlay: var(--color-surface-text-overlay, var(--_box-fg-base));
+  --_box-bd-base: var(--color-surface-border-base, transparent);
+  --_box-bd-card: var(--color-surface-border-card, color-mix(in oklch, transparent, var(--_box-fg-card) 15%));
+  --_box-bd-raised: var(--color-surface-border-raised, transparent);
+  --_box-bd-overlay: var(--color-surface-border-overlay, transparent);
+
+  /*
+    Elevation is drawn with `filter: drop-shadow()` so it follows non-rectangular shapes, such as
+    the Popover and Tooltip arrows. The `shadow-surface-*` tokens are `box-shadow` values and can't
+    feed `drop-shadow()`, so these stay literal until the token set has a filter-compatible shadow.
+  */
+  --_box-sh-base: none;
+  --_box-sh-card: none;
+  --_box-sh-raised: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.07))
+    drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.2));
+  --_box-sh-overlay: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.15)) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.1))
+    drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.2));
+
+  &:where([data-elevation="base"]) {
+    border-width: 1px;
+    border-style: solid;
+    background: var(--_box-bg-base);
+    border-color: var(--_box-bd-base);
+    color: var(--_box-fg-base);
+    filter: var(--_box-sh-base);
+  }
+
+  &:where([data-elevation="card"]) {
+    border-width: 1px;
+    border-style: solid;
+    background: var(--_box-bg-card);
+    border-color: var(--_box-bd-card);
+    color: var(--_box-fg-card);
+    filter: var(--_box-sh-card);
+  }
+
+  &:where([data-elevation="raised"]) {
+    border-width: 1px;
+    border-style: solid;
+    background: var(--_box-bg-raised);
+    border-color: var(--_box-bd-raised);
+    color: var(--_box-fg-raised);
+    filter: var(--_box-sh-raised);
+  }
+
+  &:where([data-elevation="overlay"]) {
+    border-width: 1px;
+    border-style: solid;
+    background: var(--_box-bg-overlay);
+    border-color: var(--_box-bd-overlay);
+    color: var(--_box-fg-overlay);
+    filter: var(--_box-sh-overlay);
+  }
+}

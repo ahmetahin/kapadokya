@@ -1,0 +1,48 @@
+---
+title: Grid
+description: Two-dimensional CSS Grid layout component for complex grid-based layouts with rows and columns
+---
+import { Meta, ArgTypes } from '@storybook/addon-docs/blocks';
+import { Examples } from '@bento/storybook-addon-helpers/runtime';
+import * as Stories from './grid.stories.tsx';
+
+<Meta of={Stories} name="Overview" />
+
+`Grid` is a two-dimensional CSS Grid layout component for complex grid-based layouts. It extends `Box`, inheriting all `Box` capabilities (padding, elevation, rounding, self-alignment, and polymorphic `as` prop).
+
+**Use `Grid` when**: You need explicit two-dimensional layouts with rows and columns, named grid areas, or responsive auto-fill patterns.
+
+## Installation
+
+```bash
+npm install --save @gosite/kapadokya
+```
+
+## Scale Sizes
+
+We use the same scale sizes as the `Box` component.
+
+## Examples
+
+<Examples of={Stories.Examples} />
+
+## RTL Support
+
+Grid uses CSS logical properties which automatically adapt to RTL layouts. Grid areas and alignment respect the document direction.
+
+## Grid vs Flex
+
+| Use Case                   | Recommended      |
+| -------------------------- | ---------------- |
+| Single row/column of items | Flex             |
+| Two-dimensional layouts    | Grid             |
+| Named layout regions       | Grid             |
+| Auto-wrapping cards        | Grid (auto-fill) |
+| Navigation bars            | Flex             |
+| Form layouts               | Grid             |
+
+## Props
+
+### Grid
+
+<ArgTypes of={Stories.Props} />

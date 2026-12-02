@@ -1,0 +1,27 @@
+{
+  "extends": "../../../configs/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@gosite/kapadokya": ["./index.ts"],
+      "@gosite/kapadokya/*": ["./exports/*.ts"],
+      "#components/*": [
+        "./components/*/src/index.tsx",
+        "./components/chart/types.ts"
+      ],
+      "#test/*": ["./test/*"],
+      "#types/*": ["./types/*"],
+      "#utils/*": ["./utils/*"]
+    }
+  },
+  "include": [
+    "index.ts",
+    "exports",
+    "components",
+    "blocks",
+    "utils",
+    "test",
+    "types"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

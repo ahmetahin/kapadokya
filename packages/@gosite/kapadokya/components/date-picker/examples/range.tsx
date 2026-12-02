@@ -1,0 +1,16 @@
+import { Button, DateRangePicker, DateRangePickerCalendar, Label } from '@gosite/kapadokya';
+
+/**
+ * A start/end range picker.
+ * @title Range
+ * @order 2
+ */
+export function RangeExample() {
+  return (
+    <DateRangePicker>
+      <Label>Trip dates</Label>
+      <Button slot="trigger" />
+      <DateRangePickerCalendar />
+    </DateRangePicker>
+  );
+}

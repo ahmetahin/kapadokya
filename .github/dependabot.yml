@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    groups:
+      changesets:
+        patterns:
+          - "@changesets/*"
+      nx:
+        patterns:
+          - "nx"
+          - "@nx/*"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      embla-carousel:
+        patterns:
+          - "embla-carousel*"
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+      fumadocs:
+        patterns:
+          - "fumadocs-*"
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
