@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{w as t}from"./chunk-NGNAAXSQ-DzTRjlqq.js";import{H as n,V as r}from"./mermaid-parser.core-Df2up_K5.js";function i(){return(i=e((()=>{n(),t()})))()}i();export{r as createEventModelingServices};
